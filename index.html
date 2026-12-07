@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- Aucune ressource externe : tout est chargé depuis ce dossier (fonctionne hors ligne).
+     « file: » est nécessaire pour Firefox, qui traite chaque fichier local comme une origine distincte. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; font-src 'self' file:; connect-src 'none'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Lycée professionnel Émile Zola — Hennebont · Portes ouvertes</title>
+<link rel="stylesheet" href="css/borne.css">
+<script src="data/contenus.js" defer></script>
+<script src="js/qrcode.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ Barre de navigation ============ -->
+  <header class="topbar" id="topbar">
+    <button class="brand" type="button" data-action="home" aria-label="Accueil : toutes les formations">
+      <img class="brand-logo" src="images/logo-lycee.png" alt="" width="98" height="100">
+      <span class="brand-text">
+        <span class="brand-kicker">Lycée professionnel</span>
+        <span class="brand-name">Émile Zola <span class="brand-sep">—</span> Hennebont</span>
+      </span>
+    </button>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Rubriques de la borne">
+      <button class="tab" type="button" role="tab" id="tab-formations" data-view="formations" aria-controls="view-formations" aria-selected="true">
+        <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>Formations</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-parcours" data-view="parcours" aria-controls="view-parcours" aria-selected="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span>Parcours</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-quiz" data-view="quiz" aria-controls="view-quiz" aria-selected="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-signpost"/></svg><span>Quelle formation pour moi&#8239;?</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-lycee" data-view="lycee" aria-controls="view-lycee" aria-selected="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-building"/></svg><span>Le lycée</span>
+      </button>
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="topbar-end">
+      <button class="icon-btn" type="button" data-action="home" aria-label="Retour à l’accueil">
+        <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>
+      </button>
+      <div class="clock" aria-hidden="true">
+        <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span class="clock-lines"><span class="clock-date" id="clock-date"></span><span class="clock-time" id="clock-time">--:--</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Vues ============ -->
+  <main class="views" id="views">
+
+    <!-- Formations -->
+    <section class="view view-formations is-active" id="view-formations" role="tabpanel" aria-labelledby="tab-formations">
+      <div class="home" id="home-scroll">
+        <div class="hero" id="hero">
+          <div class="hero-visual" id="hero-visual" aria-hidden="true">
+            <img class="hero-art" src="images/hero-art.svg" alt="" width="760" height="300">
+            <span class="hero-spark s1"></span><span class="hero-spark s2"></span>
+            <div class="hero-thumbs" id="hero-thumbs"></div>
+          </div>
+          <div class="hero-text">
+            <p class="eyebrow">Portes ouvertes <i>•</i> Orientation <i>•</i> Formations</p>
+            <h1 class="hero-title">Découvrez votre avenir professionnel.</h1>
+            <p class="hero-sub">Explorez les formations du lycée professionnel Émile Zola et trouvez le parcours qui correspond à vos ambitions.</p>
+            <div class="hero-actions">
+              <button class="btn btn-hero" type="button" data-action="explore"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Explorer les formations</span></button>
+              <button class="btn btn-hero-ghost" type="button" data-action="go-quiz"><svg class="ico" aria-hidden="true"><use href="#i-signpost"/></svg><span>Quelle formation pour moi&#8239;?</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="strip">
+          <div class="strip-item"><span class="strip-ico"><svg class="ico" aria-hidden="true"><use href="#i-school"/></svg></span><span><span class="strip-title">Nos formations</span><span class="strip-text">3e Prépa-Métiers, CAP, Bac Pro et BTS</span></span></div>
+          <div class="strip-item"><span class="strip-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span><span class="strip-title">Pour tous</span><span class="strip-text">Élèves et parents</span></span></div>
+          <div class="strip-item"><span class="strip-ico"><svg class="ico" aria-hidden="true"><use href="#i-compass"/></svg></span><span><span class="strip-title">Un avenir clair</span><span class="strip-text">Débouchés, poursuites d’études, métiers</span></span></div>
+        </div>
+
+        <section class="fsection" id="formations-section" aria-labelledby="fsection-title">
+          <div class="fsection-head">
+            <div>
+              <p class="eyebrow">Nos filières</p>
+              <h2 class="fsection-title" id="fsection-title">Explorez nos formations</h2>
+            </div>
+            <div class="search" id="search" role="searchbox" tabindex="0" aria-label="Rechercher une formation, un métier ou un domaine" aria-describedby="result-count">
+              <svg class="ico search-ico" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="search-field"><span class="search-text" id="search-text"></span><span class="search-caret" aria-hidden="true"></span><span class="search-placeholder" id="search-placeholder">Rechercher une formation, un métier ou un domaine...</span></span>
+              <button class="search-clear" type="button" id="search-clear" aria-label="Effacer la recherche">
+                <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+              <span class="search-kbd" aria-hidden="true"><svg class="ico"><use href="#i-keyboard"/></svg></span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter" role="group" aria-labelledby="f-niveau-label">
+              <span class="filter-label" id="f-niveau-label">Niveau</span>
+              <div class="segmented" id="f-niveau"></div>
+            </div>
+            <div class="filter filter-domaine" role="group" aria-labelledby="f-domaine-label">
+              <span class="filter-label" id="f-domaine-label">Domaine</span>
+              <div class="chips" id="f-domaine"></div>
+            </div>
+            <div class="toolbar-end">
+              <span class="result-count" id="result-count" aria-live="polite"></span>
+              <button class="btn btn-ghost btn-sm" type="button" id="reset-filters" data-action="reset-filters" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Réinitialiser</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-wrap" id="cards-wrap">
+            <div class="cards" id="cards"></div>
+            <div class="empty" id="empty" hidden>
+              <div class="empty-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div>
+              <p class="empty-title">Aucune formation trouvée.</p>
+              <p class="empty-text">Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+              <button class="btn btn-primary" type="button" data-action="reset-filters">
+                <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg><span>Réinitialiser les filtres</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Fiche formation (affichée à la place des formations) -->
+    <section class="view view-fiche" id="view-fiche" aria-label="Fiche formation"></section>
+
+    <!-- Parcours -->
+    <section class="view view-parcours" id="view-parcours" role="tabpanel" aria-labelledby="tab-parcours"></section>
+
+    <!-- Quiz -->
+    <section class="view view-quiz" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz"></section>
+
+    <!-- Le lycée -->
+    <section class="view view-lycee" id="view-lycee" role="tabpanel" aria-labelledby="tab-lycee"></section>
+  </main>
+</div>
+
+<!-- ============ Panneau latéral (détails) ============ -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-action="close-drawer"></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <span class="drawer-ico" id="drawer-ico"></span>
+      <h2 class="drawer-title" id="drawer-title"></h2>
+      <button class="icon-btn" type="button" data-action="close-drawer" aria-label="Fermer">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+</div>
+
+<!-- ============ Clavier tactile ============ -->
+<div class="keyboard" id="keyboard" aria-hidden="true"></div>
+
+<!-- ============ Avertissement d’inactivité ============ -->
+<div class="idle" id="idle" role="alertdialog" aria-labelledby="idle-title" hidden>
+  <div class="idle-card">
+    <div class="idle-ring"><span id="idle-count">10</span></div>
+    <div class="idle-text">
+      <p class="idle-title" id="idle-title">Toujours là&#8239;?</p>
+      <p class="idle-sub">Retour à l’accueil dans quelques secondes.</p>
+    </div>
+    <button class="btn btn-primary" type="button" data-action="stay">Continuer</button>
+  </div>
+</div>
+
+<!-- ============ Écran de veille ============ -->
+<div class="attract" id="attract" hidden>
+  <div class="attract-bg" aria-hidden="true"></div>
+  <div class="attract-inner">
+    <div class="attract-text">
+      <img class="attract-logo" src="images/logo-lycee.png" alt="" width="98" height="100">
+      <p class="eyebrow">Lycée professionnel Émile Zola <i>•</i> Hennebont</p>
+      <p class="attract-title">Découvrez votre avenir professionnel.</p>
+      <p class="attract-sub">Formations, parcours, orientation&#8239;: touchez l’écran pour commencer.</p>
+      <span class="attract-cta"><span class="attract-pulse" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-touch"/></svg>Touchez l’écran</span>
+    </div>
+    <div class="attract-show" id="attract-show" aria-hidden="true"></div>
+  </div>
+</div>
+
+<noscript><p class="noscript">Cette borne nécessite JavaScript.</p></noscript>
+
+<!-- ============ Icônes (trait 1,75 — grille 24) ============ -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7.5 18.5h8a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7h8"/></symbol>
+  <symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 3v18M9 21h6M12 5h6.5l2 2.5-2 2.5H12M12 12H5.5l-2 2.5 2 2.5H12"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5V9l7-5 7 5v11.5M9.5 20.5v-5h5v5M9 11h.01M12 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4.5v5.5h5.5"/><path d="M4.6 14.5A8 8 0 1 0 6.3 6.6L4 10"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+  <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5.5h10.5A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5H9L3 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a5.5 5.5 0 0 1 3.5 5.3v.5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.1 5-2.6 5 2.6-1.6-7.1"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 13h18"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5.5 20.5V4.5A1.5 1.5 0 0 1 7 3h10a1.5 1.5 0 0 1 1.5 1.5v16M3 20.5h18M15 12h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m11 3 1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v13M8.5 11.5h7M4.5 13.5a7.5 7.5 0 0 0 15 0M4.5 13.5l-1.5 1.5M4.5 13.5 6 15M19.5 13.5 18 15M19.5 13.5l1.5 1.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 2h12v-4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.5 5.2 3.5 8.5s-1.1 6.2-3.5 8.5c-2.4-2.3-3.5-5.2-3.5-8.5S9.6 5.8 12 3.5z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m10.9 12.6 8.6-8.6M16.5 7l2.5 2.5M14 9.5l2 2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19.5V5.5M3 14.5h18v5M21 14.5V12a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="11" r="1.8"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M5 3v5.5a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17.5 21V3c-2 0-3.5 2.4-3.5 5.5s1.5 4.5 3.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l1.6 4.2-2 1.4a11 11 0 0 0 6.8 6.8l1.4-2 4.2 1.6v3a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 4 5.1a1.5 1.5 0 0 1 1.5-1.6z"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.7-.8 1.7-1.6 0-1-.7-1.4-.7-2.3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10" cy="7.5" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.2a7.6 7.6 0 0 0 0-2.4l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.1-1.2L14.6 3h-4l-.4 2.6a7.6 7.6 0 0 0-2.1 1.2l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.1 1.2l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 2.1-1.2l2.4 1 2-3.4z"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 17v-1.5A3.5 3.5 0 0 1 9.5 12h5A3.5 3.5 0 0 0 18 8.5V7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17h.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 4a4.5 4.5 0 0 0-4.2 6.1L4 16.4a1.9 1.9 0 0 0 2.7 2.7l6.3-6.3A4.5 4.5 0 0 0 19.4 8l-2.9 2.9-2.4-.6-.6-2.4L16.4 5A4.5 4.5 0 0 0 14.5 4z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5v5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 18.5v2M18.5 14h2"/></symbol>
+  <symbol id="i-phone-scan" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3M9.5 7.5h2v2h-2zM12.5 10.5h2v2h-2z"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.4 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+</svg>
+
+</body>
+</html>
